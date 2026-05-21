@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Vinayak Milk Products – Shahpura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf4e3;
+      --deep-green: #1a3c2e;
+      --gold: #c8871a;
+      --gold-light: #f0b94a;
+      --white: #fffdf8;
+      --text: #2b2016;
+      --muted: #7a6a50;
+      --border: #e8d8b8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,60,46,0.97);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+    .nav-logo {
+      display: flex; align-items: center;
+    }
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: #d4e8da; text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-wa {
+      background: #25D366; color: #fff; border: none; padding: 8px 18px;
+      border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--deep-green) 0%, #2d5a40 50%, #1a3c2e 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 5vw 60px;
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(200,135,26,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 50%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      max-width: 1100px; width: 100%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,135,26,0.2); border: 1px solid rgba(200,135,26,0.4);
+      color: var(--gold-light); font-size: 0.75rem; letter-spacing: 3px;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 50px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900; color: #fff; line-height: 1.1;
+      margin-bottom: 16px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-title em { color: var(--gold-light); font-style: italic; }
+    .hero-sub {
+      color: #a8c8b0; font-size: 1.05rem; line-height: 1.7; margin-bottom: 36px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-sub strong { color: #d4e8da; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+    .btn-primary {
+      background: var(--gold); color: #fff; border: none;
+      padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(200,135,26,0.4); }
+    .btn-outline {
+      background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    .hero-logo-img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      filter: drop-shadow(0 10px 40px rgba(0,0,0,0.5));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--gold);
+      padding: 18px 5vw;
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; color: #fff; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+    .stat-label { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 80px 5vw; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-img {
+      border-radius: 20px; overflow: hidden;
+      background: #000;
+      min-height: 360px; display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(26,60,46,0.25);
+    }
+    .about-img img {
+      width: 100%; height: 100%; object-fit: contain;
+      padding: 20px;
+    }
+    .about-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(200,135,26,0.15), transparent 60%);
+      pointer-events: none;
+    }
+    .about-features { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+    .about-feat {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 20px; border-radius: 12px;
+      background: var(--cream); border: 1px solid var(--border);
+    }
+    .feat-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .feat-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+    .feat-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--cream); }
+    .products-header { max-width: 1100px; margin: 0 auto 48px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+
+    /* STAR CARDS – Paneer */
+    .product-star {
+      background: var(--deep-green);
+      border-radius: 20px; padding: 28px 24px;
+      color: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(26,60,46,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-star:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,60,46,0.3); }
+    .product-star::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(200,135,26,0.3), transparent 70%);
+    }
+    .star-badge {
+      display: inline-block; background: var(--gold); color: #fff;
+      font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 50px; margin-bottom: 16px; font-weight: 600;
+    }
+    .product-star .emoji { font-size: 2.8rem; margin-bottom: 10px; display: block; }
+    .product-star h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
+    .product-star p { font-size: 0.85rem; color: #a8c8b0; line-height: 1.5; margin-bottom: 18px; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; }
+    .price-big { font-size: 1.6rem; font-weight: 700; color: var(--gold-light); }
+    .price-unit { font-size: 0.8rem; color: #a8c8b0; }
+
+    /* REGULAR CARDS */
+    .product-card {
+      background: var(--white); border-radius: 16px; padding: 22px 20px;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.08); border-color: var(--gold); }
+    .product-card .emoji { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+    .product-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .product-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* Paneer packs row */
+    .paneer-packs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .paneer-pack {
+      background: var(--deep-green); border-radius: 20px; padding: 28px 24px;
+      color: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(26,60,46,0.2);
+      transition: transform 0.3s;
+    }
+    .paneer-pack:hover { transform: translateY(-5px); }
+    .paneer-pack::before {
+      content: '';
+      position: absolute; bottom: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(200,135,26,0.25), transparent 70%);
+    }
+    .pack-emoji { font-size: 3rem; margin-bottom: 12px; }
+    .pack-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .pack-weight { font-size: 0.82rem; color: #a8c8b0; margin-bottom: 16px; }
+    .pack-price { font-size: 2rem; font-weight: 700; color: var(--gold-light); }
+    .pack-price span { font-size: 0.9rem; color: #a8c8b0; font-weight: 400; }
+    .pack-badge {
+      position: absolute; top: 18px; right: 18px;
+      background: var(--gold); color: #fff; font-size: 0.7rem;
+      font-weight: 600; letter-spacing: 1px; padding: 4px 10px; border-radius: 50px;
+    }
+
+    /* ── HOTEL/BULK SECTION ── */
+    .bulk-section {
+      background: linear-gradient(135deg, var(--deep-green) 0%, #2d5a40 100%);
+      border-radius: 24px; padding: 48px 40px;
+      display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+      max-width: 1100px; margin: 40px auto 0;
+      position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(26,60,46,0.3);
+    }
+    .bulk-section::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(200,135,26,0.2), transparent 70%);
+    }
+    .bulk-tag { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 10px; }
+    .bulk-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .bulk-desc { color: #a8c8b0; font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; }
+    .bulk-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #d4e8da; font-size: 0.8rem; padding: 6px 14px; border-radius: 50px;
+    }
+    .bulk-btns { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+    .btn-wa {
+      background: #25D366; color: #fff; border: none;
+      padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.5); }
+    .btn-call {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.3);
+      padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 8px;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .btn-call:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--cream);
+    }
+    .contact-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .contact-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .contact-val { font-weight: 600; font-size: 1rem; color: var(--text); }
+    .contact-val a { color: var(--deep-green); text-decoration: none; }
+    .contact-val a:hover { color: var(--gold); }
+
+    .contact-form-box {
+      background: var(--cream); border-radius: 20px; padding: 36px 32px;
+      border: 1px solid var(--border);
+    }
+    .contact-form-box h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; color: var(--muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+      background: var(--white); color: var(--text);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; padding: 14px; border-radius: 50px;
+      background: var(--deep-green); color: #fff; border: none;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--gold); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep-green); color: #a8c8b0;
+      padding: 40px 5vw 24px;
+      text-align: center;
+    }
+    .footer-logo img { height: 60px; width: auto; margin-bottom: 8px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)); }
+    .footer-tagline { font-size: 0.85rem; margin-bottom: 24px; }
+    .footer-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 24px; }
+    .footer-links a { color: #a8c8b0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy { font-size: 0.78rem; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 8px; }
+
+    /* ── FLOATING WA BTN ── */
+    .float-wa {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; text-decoration: none;
+      box-shadow: 0 6px 25px rgba(37,211,102,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse-wa 2.5s infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 35px rgba(37,211,102,0.6); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 25px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 6px 35px rgba(37,211,102,0.75); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { min-height: 220px; }
+      .paneer-packs { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .bulk-section { grid-template-columns: 1fr; padding: 32px 24px; }
+      .bulk-btns { flex-direction: row; flex-wrap: wrap; }
+      nav { padding: 0 4vw; }
+      .nav-links { display: none; }
+      .stats-bar { gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="logo.png" alt="Shree Vinayak Milk Products" />
+  </div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://wa.me/919680899758" target="_blank" class="nav-wa">
+    💬 WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">📍 Shahpura, Rajasthan</div>
+      <h1 class="hero-title">
+        Fresh &amp; Pure<br><em>Dairy Products</em><br>at Your Door
+      </h1>
+      <p class="hero-sub">
+        <strong>Shree Vinayak Milk Products</strong> – Shahpura ka bharosemand dairy brand. 
+        Shudh paneer, ghee, mawa aur bahut kuch – ghar ke liye bhi, hotel/dhaba ke liye bhi.
+      </p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">🧀 Products Dekhein</a>
+        <a href="https://wa.me/919680899758" target="_blank" class="btn-outline">💬 WhatsApp Order</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="logo.png" alt="Shree Vinayak Milk Products Logo" class="hero-logo-img" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Shudh & Fresh</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Products</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">🏨</div>
+    <div class="stat-label">Hotel & Dhaba Supply</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">📦</div>
+    <div class="stat-label">Bulk Orders Welcome</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="logo.png" alt="Shree Vinayak Milk Products" />
+    </div>
+    <div>
+      <div class="section-tag">Hamare Baare Mein</div>
+      <h2 class="section-title">Shahpura ki Shudh Dairy</h2>
+      <p class="section-sub">
+        Shree Vinayak Milk Products Shahpura ka ek vishwasniya dairy brand hai. Hum fresh, shudh aur high-quality dairy products provide karte hain – chahe aapka ghar ho, restaurant ho ya dhaba.
+      </p>
+      <div class="about-features">
+        <div class="about-feat">
+          <span class="feat-icon">✅</span>
+          <div>
+            <div class="feat-title">100% Fresh Paneer</div>
+            <div class="feat-desc">Roz taaza banaya hua paneer – no preservatives, no compromise.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <span class="feat-icon">🚚</span>
+          <div>
+            <div class="feat-title">Bulk Supply Available</div>
+            <div class="feat-desc">Hotels, dhabas aur restaurants ke liye special bulk pricing.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <span class="feat-icon">📞</span>
+          <div>
+            <div class="feat-title">Direct Order on WhatsApp</div>
+            <div class="feat-desc">Call ya WhatsApp karein, aur aapka order ho jaata hai – simple!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div class="section-tag">Hamare Products</div>
+    <h2 class="section-title">Fresh Dairy Products</h2>
+    <p class="section-sub">Shudh aur taaza – ghar se lekar hotel tak, sab ke liye.</p>
+  </div>
+
+  <!-- PANEER STAR PACKS -->
+  <div class="paneer-packs">
+    <div class="paneer-pack">
+      <span class="pack-badge">⭐ Best Seller</span>
+      <div class="pack-emoji">🧀</div>
+      <div class="pack-name">Chota Pack Paneer</div>
+      <div class="pack-weight">250 gram – Ghar ke liye perfect</div>
+      <div class="pack-price">₹90 <span>/ 250g</span></div>
+    </div>
+    <div class="paneer-pack">
+      <span class="pack-badge">👨‍👩‍👧‍👦 Family</span>
+      <div class="pack-emoji">🧀</div>
+      <div class="pack-name">Family Pack Paneer</div>
+      <div class="pack-weight">1 Kilogram – Functions ke liye ideal</div>
+      <div class="pack-price">₹320 <span>/ 1kg</span></div>
+    </div>
+  </div>
+
+  <!-- OTHER PRODUCTS GRID -->
+  <div class="products-grid" style="margin-top:24px;">
+    <div class="product-card">
+      <span class="emoji">🧈</span>
+      <h3>Ghee</h3>
+      <p>Shudh desi ghee – khana ka swad badha de.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🧁</span>
+      <h3>Mawa (Khoya)</h3>
+      <p>Mithai banane ke liye fresh mawa – daily available.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🍼</span>
+      <h3>Milk</h3>
+      <p>Fresh full-cream milk – subah ki shuruat ke liye.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🍶</span>
+      <h3>Dahi</h3>
+      <p>Thick aur creamy dahi – ghar jaisi taste.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🥛</span>
+      <h3>Cream</h3>
+      <p>Fresh malai cream – sabzi aur desserts ke liye.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🧈</span>
+      <h3>Butter</h3>
+      <p>Creamy fresh butter – roti aur bread dono ke liye.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🟢</span>
+      <h3>Frozen Peas</h3>
+      <p>Fresh frozen matar – year-round available.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🍟</span>
+      <h3>French Fries</h3>
+      <p>Crispy frozen french fries – restaurant quality.</p>
+    </div>
+    <div class="product-card">
+      <span class="emoji">🌿</span>
+      <h3>Soya Chaap</h3>
+      <p>Tasty soya chaap – best for dhabas and restaurants.</p>
+    </div>
+  </div>
+
+  <!-- BULK / HOTEL SECTION -->
+  <div class="bulk-section">
+    <div>
+      <div class="bulk-tag">🏨 Bulk Orders</div>
+      <h3 class="bulk-title">Hotel, Dhaba & Restaurant<br>ke liye Special Supply</h3>
+      <p class="bulk-desc">
+        Kya aap hotel, dhaba ya restaurant chalate hain? Hum bulk mein fresh paneer, ghee, mawa aur baaki dairy products supply karte hain – competitive rates aur regular delivery ke saath.
+      </p>
+      <div class="bulk-chips">
+        <span class="chip">🧀 Fresh Paneer</span>
+        <span class="chip">🧈 Ghee & Butter</span>
+        <span class="chip">🍬 Mawa</span>
+        <span class="chip">🌿 Soya Chaap</span>
+        <span class="chip">🟢 Frozen Peas</span>
+      </div>
+    </div>
+    <div class="bulk-btns">
+      <a href="https://wa.me/919680899758?text=Namaste!%20Mujhe%20bulk%20dairy%20products%20chahiye%20mere%20hotel%2Fdhaba%20ke%20liye." target="_blank" class="btn-wa">
+        💬 WhatsApp Karein
+      </a>
+      <a href="tel:+919680899758" class="btn-call">
+        📞 Call Karein
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag">Sampark Karein</div>
+      <h2 class="section-title">Baat Karein Humse</h2>
+      <p class="section-sub">Order karna ho, price puchna ho ya koi bhi sawaal – hum yahan hain!</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Phone / WhatsApp</div>
+            <div class="contact-val">
+              <a href="tel:+919680899758">+91 96808 99758</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">💬</span>
+          <div>
+            <div class="contact-label">WhatsApp Direct</div>
+            <div class="contact-val">
+              <a href="https://wa.me/919680899758" target="_blank">Message on WhatsApp →</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Shahpura, Rajasthan</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🕐</span>
+          <div>
+            <div class="contact-label">Timing</div>
+            <div class="contact-val">Subah 7 AM – Shaam 8 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-box">
+      <h3>Order ya Enquiry Bhejein</h3>
+      <div class="form-group">
+        <label>Aapka Naam</label>
+        <input type="text" placeholder="Jaise: Ramesh Kumar" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Aap Kya Chahte Hain?</label>
+        <select>
+          <option value="">-- Select karein --</option>
+          <option>Paneer – Chota Pack (250g @ ₹90)</option>
+          <option>Paneer – Family Pack (1kg @ ₹320)</option>
+          <option>Ghee</option>
+          <option>Mawa / Khoya</option>
+          <option>Milk / Dahi / Cream / Butter</option>
+          <option>Frozen Peas / French Fries</option>
+          <option>Soya Chaap</option>
+          <option>Bulk Order (Hotel/Dhaba)</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Jaise: Roz 2kg paneer chahiye, delivery Shahpura mein..."></textarea>
+      </div>
+      <button class="form-submit" onclick="sendWhatsApp()">💬 WhatsApp par Bhejein</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="logo.png" alt="Shree Vinayak Milk Products" /></div>
+  <div class="footer-tagline">Shahpura ka Bharosemand Dairy Brand – Shudh, Fresh, Taaza</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/919680899758" target="_blank">WhatsApp</a>
+  </div>
+  <div class="footer-copy">© 2025 Shree Vinayak Milk Products, Shahpura, Rajasthan. All rights reserved.</div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/919680899758" target="_blank" class="float-wa" title="WhatsApp Order">💬</a>
+
+<script>
+  function sendWhatsApp() {
+    const name = document.querySelectorAll('input')[0].value || 'Customer';
+    const phone = document.querySelectorAll('input')[1].value || '';
+    const product = document.querySelector('select').value || 'Not selected';
+    const msg = document.querySelector('textarea').value || '';
+
+    const text = `Namaste Shree Vinayak Milk Products! 🙏\n\nNaam: ${name}\nPhone: ${phone}\nProduct: ${product}\nMessage: ${msg}\n\nKripya order confirm karein. Dhanyavaad!`;
+    window.open(`https://wa.me/919680899758?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? '#f0b94a' : '';
+    });
+  });
+</script>
+</body>
+</html>
